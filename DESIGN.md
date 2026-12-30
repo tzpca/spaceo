@@ -87,4 +87,29 @@ boundary.
   Alternatives considered: browser-based TypeScript, Godot with GDScript, and
   Rust with Bevy.
 
+- **D-001 (2026-12-30, active) — Solution & project split:** Root `Spaceo.sln`
+  (.NET 8) with `src/Spaceo.Sim/Spaceo.Sim.csproj` (`net8.0`, zero Godot or
+  external dependencies), `tests/Spaceo.Sim.Tests/Spaceo.Sim.Tests.csproj`
+  (`net8.0`, xUnit, runs via `dotnet test` in CI without Godot), and
+  `src/Spaceo.Client/Spaceo.Client.csproj` (`Godot.NET.Sdk/4.3.0`, `net8.0`,
+  referencing `Spaceo.Sim`, with `project.godot` in `src/Spaceo.Client/`).
+  Rejected: Godot-coupled simulation scripts (breaks headless `dotnet test`
+  CI); Unity/Unreal (proprietary/freemium).
+- **D-002 (2026-12-30, active) — Deterministic fixed-step simulation & command
+  boundary:** `Spaceo.Sim` runs an integer-tick fixed-step clock
+  (`TickRateHz = 20`, `FixedDeltaSeconds = 0.05`; speeds `Paused = 0`,
+  `Normal = 1`, `Fast = 2`) with integer ore amounts (`int`/`long`, no
+  floating-point ore drift). All mutations go through explicit command methods
+  (`BuildShip`, `OrderFleetMove`, `SetSpeed`) returning typed result values
+  and emitting domain events (`ShipBuilt`, `FleetArrived`, `SystemClaimed`).
+  `Spaceo.Client` is strictly a rendering/input shell consuming `Spaceo.Sim`
+  snapshots and events.
+- **D-003 (2026-12-30, active) — CI & native desktop build loop:** GitHub
+  Actions CI runs .NET 8 (`actions/setup-dotnet@v4`) build +
+  `dotnet test tests/Spaceo.Sim.Tests/Spaceo.Sim.Tests.csproj` +
+  `secret-and-pii-check` on every PR and push to `main`. Native Godot 4.3
+  (.NET) desktop compilation and launch smoke tests run locally via `@Build` /
+  `@Test` on the shared computer (and the Owner's desktop) using documented
+  commands in `README.md`.
+
 <!-- Record hard-to-reverse architectural choices above with an ID, date, decision, rejected alternatives, and status. When a decision is reversed, mark it as superseded and move it to an archived-decisions section. -->
