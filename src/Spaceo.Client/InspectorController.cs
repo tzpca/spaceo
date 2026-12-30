@@ -55,7 +55,11 @@ public partial class InspectorController : CanvasLayer
         _fleetList = new VBoxContainer();
         column.AddChild(_fleetList);
 
-        _buildButton = new Button { Text = "Build Scout (50 Ore)" };
+        _buildButton = new Button
+        {
+            Text = "Build Scout (50 Ore)",
+            FocusMode = Control.FocusModeEnum.None
+        };
         _buildButton.Pressed += () => _main.BuildScoutAtInspectedSystem();
         column.AddChild(_buildButton);
     }
@@ -111,7 +115,8 @@ public partial class InspectorController : CanvasLayer
                     {
                         Text = $"{fleet.Id}: {fleet.ShipCount} ships",
                         ToggleMode = true,
-                        ButtonPressed = fleet.Id == selectedFleetId
+                        ButtonPressed = fleet.Id == selectedFleetId,
+                        FocusMode = Control.FocusModeEnum.None
                     };
                     var fleetId = fleet.Id;
                     button.Pressed += () => _main.SelectFleet(fleetId);

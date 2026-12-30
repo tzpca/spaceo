@@ -38,7 +38,7 @@ public partial class Main : Node
         RefreshViews();
     }
 
-    public override void _UnhandledInput(InputEvent @event)
+    public override void _Input(InputEvent @event)
     {
         if (@event is InputEventKey key && key.Pressed && !key.Echo && key.Keycode == Key.Space)
         {
@@ -131,6 +131,14 @@ public partial class Main : Node
     {
         foreach (var simEvent in _simulation.DrainEvents())
         {
+            if (simEvent.Type is SimEventType.FleetArrived or SimEventType.SystemClaimed)
+            {
+                if (_statusMessage == CommandMessages.FleetInTransit)
+                {
+                    _statusMessage = string.Empty;
+                }
+            }
+
             if (simEvent.Type == SimEventType.SystemClaimed && simEvent.SystemId is not null)
             {
                 _inspectedSystemId ??= simEvent.SystemId;

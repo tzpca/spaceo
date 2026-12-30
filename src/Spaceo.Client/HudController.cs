@@ -77,7 +77,12 @@ public partial class HudController : CanvasLayer
 
     private static Button MakeButton(string text, Action pressed)
     {
-        var button = new Button { Text = text, ToggleMode = false };
+        var button = new Button
+        {
+            Text = text,
+            ToggleMode = false,
+            FocusMode = Control.FocusModeEnum.None
+        };
         button.Pressed += pressed;
         return button;
     }

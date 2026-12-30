@@ -200,10 +200,10 @@ public partial class SectorMapController : Node2D
             DrawLabel(center + new Vector2(0, -40), "[NEUTRAL]");
         }
 
-        DrawLabel(center + new Vector2(0, 36), system.Name);
+        DrawLabel(center + new Vector2(0, 40), system.Name);
         if (stationedShips > 0)
         {
-            DrawLabel(center + new Vector2(28, 8), stationedShips.ToString());
+            DrawLabel(center + new Vector2(-36, 6), stationedShips.ToString());
         }
     }
 
@@ -251,17 +251,46 @@ public partial class SectorMapController : Node2D
         return total;
     }
 
-    private static Vector2 FleetWorldPosition(Fleet fleet, IReadOnlyDictionary<string, StarSystem> systems)
+    private Vector2 FleetWorldPosition(Fleet fleet, IReadOnlyDictionary<string, StarSystem> systems)
     {
         var current = systems[fleet.CurrentSystemId];
         var origin = new Vector2((float)current.X, (float)current.Y);
         if (!fleet.IsInTransit || fleet.TargetSystemId is null)
         {
-            return origin + new Vector2(0, 30);
+            var index = StationedFleetIndex(fleet);
+            return origin + new Vector2(44f, -8f + index * 22f);
         }
 
         var target = systems[fleet.TargetSystemId];
         var destination = new Vector2((float)target.X, (float)target.Y);
         return origin.Lerp(destination, (float)fleet.TravelProgress);
+    }
+
+    private int StationedFleetIndex(Fleet fleet)
+    {
+        if (_snapshot is null)
+        {
+            return 0;
+        }
+
+        var index = 0;
+        foreach (var candidate in _snapshot.Fleets)
+        {
+            if (candidate.Owner != Faction.Player ||
+                candidate.IsInTransit ||
+                candidate.CurrentSystemId != fleet.CurrentSystemId)
+            {
+                continue;
+            }
+
+            if (candidate.Id == fleet.Id)
+            {
+                return index;
+            }
+
+            index += 1;
+        }
+
+        return 0;
     }
 }
