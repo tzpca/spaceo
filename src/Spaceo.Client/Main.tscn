@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Main.cs" id="1_main"]
+[ext_resource type="Script" path="res://SectorMapController.cs" id="2_map"]
+[ext_resource type="Script" path="res://HudController.cs" id="3_hud"]
+[ext_resource type="Script" path="res://InspectorController.cs" id="4_insp"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="SectorMap" type="Node2D" parent="."]
+script = ExtResource("2_map")
+
+[node name="Camera2D" type="Camera2D" parent="SectorMap"]
+position = Vector2(500, 430)
+zoom = Vector2(0.9, 0.9)
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
+
+[node name="Inspector" type="CanvasLayer" parent="."]
+script = ExtResource("4_insp")

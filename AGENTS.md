@@ -16,9 +16,28 @@ wins.
 
 ## Setup and commands
 
-The project uses Godot 4 + C# (.NET 8). No game code exists yet. With the v0.1
-implementation, record the install, build, Godot run, `dotnet test` unit test,
-end-to-end test, and native desktop export commands here and in `README.md`.
+The project uses Godot 4 + C# (.NET 8). On the shared Linux computer the Godot
+4.3 .NET binary is `godot` (use `godot4` if that is the name on `PATH`).
+
+Install:
+
+- .NET 8 SDK from the official open-source distribution; confirm with `dotnet --list-sdks`
+- Godot 4.3 stable .NET/mono edition, editor binary on `PATH` as `godot`
+
+Commands from the repository root:
+
+```bash
+dotnet build Spaceo.sln
+dotnet test tests/Spaceo.Sim.Tests/Spaceo.Sim.Tests.csproj
+dotnet build src/Spaceo.Client/Spaceo.Client.csproj
+godot --headless --path src/Spaceo.Client --import
+godot --path src/Spaceo.Client
+mkdir -p build
+godot --headless --path src/Spaceo.Client --export-release "Linux/X11" ../../build/Spaceo.x86_64
+```
+
+Godot desktop smoke and Owner play checks are manual; GitHub Actions runs
+`dotnet build Spaceo.sln` and `dotnet test` without installing Godot.
 
 ## Layout
 
@@ -27,8 +46,10 @@ end-to-end test, and native desktop export commands here and in `README.md`.
 | `README.md` | Project overview |
 | `AGENTS.md` | Project rules for contributors and agents |
 | `DESIGN.md` | Design guardrails and architectural decisions |
-| `Spaceo.Sim` | Planned in v0.1: headless C# simulation and unit tests |
-| `Spaceo.Client` | Planned in v0.1: Godot 4 C# native desktop client |
+| `Spaceo.sln` | .NET 8 solution |
+| `src/Spaceo.Sim/` | Headless C# simulation library |
+| `src/Spaceo.Client/` | Godot 4 C# native desktop client |
+| `tests/Spaceo.Sim.Tests/` | Permanent `dotnet test` unit tests |
 | `assets/CREDITS.md` | Future asset sources and licenses |
 | `specs/` | Reusable spec template and active, unmerged work |
 | `tests/README.md` | Catalog of permanent automated tests |

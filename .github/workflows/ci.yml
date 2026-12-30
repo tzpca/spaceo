@@ -49,6 +49,17 @@ jobs:
             echo "No test:e2e script; skipping"
           fi
 
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build solution
+        run: dotnet build Spaceo.sln
+
+      - name: Spaceo.Sim unit tests
+        run: dotnet test tests/Spaceo.Sim.Tests/Spaceo.Sim.Tests.csproj --verbosity normal
+
   secret-and-pii-check:
     runs-on: ubuntu-latest
     steps:
