@@ -56,7 +56,8 @@ Thumbs.db
 /Temp/
 /Logs/
 /UserSettings/
-/obj/
+bin/
+obj/
 /target/
 *.apk
 *.aab
